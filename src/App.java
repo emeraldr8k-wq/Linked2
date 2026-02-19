@@ -1,6 +1,7 @@
-package ru.example.edu;
-
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
 
 public class App {
     public static void main(String[] args) {
@@ -20,16 +21,34 @@ public class App {
 //            System.out.println(next);
 //        }
 
-        List<Person> people = new ArrayList<>();
+        LinkedList<Person> people = new LinkedList<>();
+
+        Person p1 = new Person("Иванов Иван", 71);
+        Person pEnd = new Person("Иванов Иван", 15);
 
         people.add(new Person("Иванов Иван", 1));
-        people.add(new Person("Иванов Иван", 15));
-        people.add(new Person("Иванов Иван", 71));
+        people.add(p1);
         people.add(new Person("Иванов Иван", 81));
         people.add(new Person("Иванов Иван", 18));
+        people.add(pEnd);
 
-        Collections.sort(people);
-        System.out.println(people);
+        for (Object person : people) {
+            System.out.println(person);
+        }
+
+        System.out.println();
+        people.remove(p1);
+
+        for (Object person : people) {
+            System.out.println(person);
+        }
+        System.out.println();
+        people.addFirst(new Person("Степан по жизни первый", 111));
+        people.remove(pEnd);
+
+        for (Object person : people) {
+            System.out.println(person);
+        }
 
     }
 }
